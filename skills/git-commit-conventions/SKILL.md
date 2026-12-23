@@ -38,11 +38,13 @@ description: 按目标仓库约定为暂存改动生成 commit message；单独�
 
 ### Scope：改的是哪个模块？
 
-取能区分归属的最小模块。按实际工作区声明和目录结构选择：
+scope 标明改动归属，不给根级事项加 `repo/` 前缀。涉及 Agent 协作约定或 skill 时，按实际改动区分：
 
-- **多个应用或包**：读 [Monorepo scope](references/monorepo-scopes.md)，区分共享包与应用自有模块。
-- **单个应用或包**：读 [单体仓库 scope](references/single-repo-scopes.md)，直接写模块或工具名。
-- **仓库根级事项**：用具体名称，如 `agents`、`skills/git-commit-conventions`，不加 `repo/` 前缀。
+- 只改仓库根目录的 `AGENTS.md`：保留文件名的大小写和扩展名，写 `agent(AGENTS.md)`。
+- 只改一个 skill：即使同时改了入口和参考文档，也写 `agent(skills/<skill-name>)`，例如 `agent(skills/git-commit-conventions)`。
+- 同一次迁移或整合涉及多个 skill：用单数 `agent(skill)`；互不相关的改动仍应拆分。
+
+应用或包的代码改动取能区分归属的最小模块：多个工作区读 [Monorepo scope](references/monorepo-scopes.md)，单个应用或包读 [单体仓库 scope](references/single-repo-scopes.md)。
 
 ### Subject：具体改变了什么？
 

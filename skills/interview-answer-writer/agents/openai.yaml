@@ -1,0 +1,4 @@
+interface:
+  display_name: '面试回答整理'
+  short_description: '将面试回答草稿整理为简洁、连贯、可直接背诵的中文口述稿'
+  default_prompt: '使用 $interview-answer-writer，按我的回答方向把指定面试问题整理成简洁、连贯、可直接背诵的口述答案。'

@@ -44,7 +44,9 @@ scope 标明改动归属，不给根级事项加 `repo/` 前缀。涉及 Agent �
 - 只改一个 skill：即使同时改了入口和参考文档，也写 `agent(skills/<skill-name>)`，例如 `agent(skills/git-commit-conventions)`。
 - 同一次迁移或整合涉及多个 skill：用单数 `agent(skill)`；互不相关的改动仍应拆分。
 
-应用或包的代码改动取能区分归属的最小模块：多个工作区读 [Monorepo scope](references/monorepo-scopes.md)，单个应用或包读 [单体仓库 scope](references/single-repo-scopes.md)。
+应用或包的代码改动取能区分归属的最小模块。优先遵循目标仓库的 scope 约定。没有明确约定时，按 Git 记录的实际路径保留目录名或文件名的大小写，不统一转为小写。
+
+多个工作区读 [Monorepo scope](references/monorepo-scopes.md)，单个应用或包读 [单体仓库 scope](references/single-repo-scopes.md)。
 
 ### Subject：具体改变了什么？
 
@@ -63,7 +65,7 @@ style(workspace): 执行 pnpm run lint:fix
 需要解释原因、行为影响或迁移事项时，标题后空一行，每项以 `- ` 开头，条目之间不空行。正文补充标题，不重复标题。例如：
 
 ```text
-refactor(@packages/components/modal): 移除弹窗内置队列
+refactor(@packages/components/Modal): 移除弹窗内置队列
 
 - 独立弹窗不再等待前一个弹窗关闭。
 - 需要按顺序展示时，由业务调用方等待上一个弹窗结束。
